@@ -17,7 +17,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <div style={{ padding: '20px' }}>
-          <h1>📚 Novel NER Workbench</h1>
+          <h1>📚 LoreKeeper</h1>
           <Routes>
             <Route path="/" element={<ProjectList />} />
             <Route path="/project/:projectId" element={<ChapterEditor />} />

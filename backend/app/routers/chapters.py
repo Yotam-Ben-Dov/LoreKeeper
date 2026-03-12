@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 from typing import List
 from .. import models, schemas
 from ..database import get_db
@@ -145,10 +146,10 @@ def create_version(
         raise HTTPException(status_code=404, detail="Chapter not found")
     
     # Get current highest version number
-    max_version = db.query(function.max(models.ChapterVersion.version_number)).filter(
+    max_version = db.query(func.max(models.ChapterVersion.version_number)).filter(
         models.ChapterVersion.chapter_id == chapter_id
     ).scalar() or 0
-    
+
     # Create new version
     version = models.ChapterVersion(
         chapter_id=chapter_id,
@@ -185,10 +186,10 @@ def restore_version(
         raise HTTPException(status_code=404, detail="Version not found")
     
     # Save current state as a new version before restoring
-    max_version = db.query(function.max(models.ChapterVersion.version_number)).filter(
+    max_version = db.query(func.max(models.ChapterVersion.version_number)).filter(
         models.ChapterVersion.chapter_id == chapter_id
     ).scalar() or 0
-    
+
     backup_version = models.ChapterVersion(
         chapter_id=chapter_id,
         version_number=max_version + 1,

@@ -7,7 +7,7 @@ import time
 # Create tables
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Novel NER API")
+app = FastAPI(title="LoreKeeper API")
 
 # Request logging middleware
 @app.middleware("http")
@@ -34,4 +34,4 @@ app.include_router(assistant.router, prefix="/api/assistant", tags=["assistant"]
 
 @app.get("/")
 def root():
-    return {"message": "Novel NER API is running"}
+    return {"message": "LoreKeeper API is running"}

@@ -143,22 +143,33 @@ def find_duplicate_entities(project_id: int, db: Session = Depends(get_db)):
 @router.get("/{project_id}/relationships")
 def get_entity_relationships(project_id: int, db: Session = Depends(get_db)):
     """Get entities that appear together in chapters"""
-    from sqlalchemy import and_, func
-    
-    # Find entities that appear in the same chapters
+    from sqlalchemy import and_
+    from sqlalchemy.orm import aliased
+
+    em1 = aliased(models.EntityMention)
+    em2 = aliased(models.EntityMention)
+
     relationships = db.query(
-        models.EntityMention.entity_id.label('entity_1'),
-        models.EntityMention.entity_id.label('entity_2'),
-        func.count(models.EntityMention.chapter_id).label('co_occurrences')
+        em1.entity_id.label('entity_1'),
+        em2.entity_id.label('entity_2'),
+        func.count(em1.chapter_id).label('co_occurrences')
     ).join(
-        models.EntityMention,
+        em2,
         and_(
-            models.EntityMention.chapter_id == models.EntityMention.chapter_id,
-            models.EntityMention.entity_id < models.EntityMention.entity_id
+            em1.chapter_id == em2.chapter_id,
+            em1.entity_id < em2.entity_id
         )
-    ).group_by('entity_1', 'entity_2').all()
-    
-    return relationships
+    ).join(
+        models.Entity,
+        models.Entity.id == em1.entity_id
+    ).filter(
+        models.Entity.project_id == project_id
+    ).group_by(em1.entity_id, em2.entity_id).all()
+
+    return [
+        {'entity_1': r.entity_1, 'entity_2': r.entity_2, 'co_occurrences': r.co_occurrences}
+        for r in relationships
+    ]
 
 @router.get("/{project_id}/export")
 def export_project(project_id: int, format: str = "json", db: Session = Depends(get_db)):

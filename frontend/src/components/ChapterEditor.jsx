@@ -156,8 +156,8 @@ export default function ChapterEditor() {
             <div style={{ marginBottom: '8px' }}>
               <label style={{ fontSize: '12px', fontWeight: 'bold' }}>Content *</label>
               <RichTextEditor
-                content={content}
-                onChange={setContent}
+                content={newChapter.content}
+                onChange={(val) => setNewChapter({ ...newChapter, content: val })}
                 placeholder="Write or paste your chapter content here..."
               />
             </div>

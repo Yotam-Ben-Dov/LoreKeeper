@@ -1,6 +1,3 @@
-LoreKeeper
-
-```markdown
 # 📚 LoreKeeper
 
 **AI-powered story companion for tracking characters, places, and lore in complex narratives.**
@@ -44,7 +41,7 @@ Build a wiki for any novel automatically. Ask questions about your story and get
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/lorekeeper.git
+git clone https://github.com/YotamBenDov/lorekeeper.git
 cd lorekeeper
 
 # Backend setup
@@ -121,9 +118,9 @@ python -m spacy download en_core_web_lg
 In `ai_assistant.py`:
 
 ```python
-model="claude-3-5-haiku-20241022"   # Fast, cheap
-model="claude-3-5-sonnet-20241022"  # Balanced (default)
-model="claude-3-opus-20240229"      # Highest quality
+model="claude-4-5-haiku-20241022"   # Fast, cheap
+model="claude-5-sonnet-20241022"    # Balanced (default)
+model="claude-4.8-opus-20240229"      # Highest quality
 ```
 
 ---

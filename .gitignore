@@ -3,9 +3,13 @@ backend/__pycache__/
 backend/app/__pycache__/
 backend/app/routers/__pycache__/
 backend/app/services/__pycache__/
+*.pyc
+.env
+venv/
+node_modules/
+vector_db/
+*.sqlite3
+__pycache__/
+frontend/node_modules/
 backend/.env
 vector_db/
-
-frontend/node_modules/
-
-*.pyc
